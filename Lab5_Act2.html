@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BHAUNANI_Lab5 Act2</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Inter',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    gap:20px;
+    padding:40px;
+    background:
+    linear-gradient(rgba(43,32,56,.4), rgba(43,32,56,.4)),url("https://wallpapercave.com/wp/wp4751499.png");
+    background-size:cover;
+    background-position:center;
+    overflow-x:hidden;
+}
+body::before{
+    content:"";
+    position:fixed;
+    width:700px;
+    height:700px;
+    background:#ffb7b2;
+    border-radius:50%;
+    filter:blur(160px);
+    top:-200px;
+    left:-200px;
+    opacity:.35;
+    pointer-events:none;
+    animation:cozyPulse 10s infinite alternate ease-in-out;
+    }
+
+body::after{
+    content:"";
+    position:fixed;
+    width:700px;
+    height:700px;
+    background:#b5e2fa;
+    border-radius:50%;
+    filter:blur(160px);
+    bottom:-200px;
+    right:-200px;
+    opacity:.25;
+    pointer-events:none;
+    animation:cozyPulse 12s infinite alternate-reverse ease-in-out;
+}
+
+    @keyframes cozyPulse{
+    0%{
+    transform:scale(1);
+    opacity:.25;
+    }
+    100%{
+    transform:scale(1.1);
+    opacity:.45;
+}
+}
+.tracker-header{
+    width:100%;
+    max-width:560px;
+    text-align:left;
+    padding-left:4px;
+    z-index:2;
+    margin-bottom:-6px;
+}
+.tracker-header h1{
+    color:#fff;
+    font-size:26px;
+    font-weight:800;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    text-shadow:
+    0 0 15px rgba(255,183,178,.6),
+    0 4px 10px rgba(0,0,0,.3);
+}
+#trackerForm{
+    background:rgba(30,24,38,.65);
+    backdrop-filter:blur(20px);
+    -webkit-backdrop-filter:blur(20px);
+    padding:36px;
+    border-radius:16px;
+    width:100%;
+    max-width:560px;
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+    border:1px solid rgba(255,183,178,.3);
+    box-shadow:
+    0 0 30px rgba(255,133,161,.15),
+    0 15px 40px rgba(0,0,0,.4),
+    inset 0 1px 2px rgba(255,255,255,.1);
+    position:relative;
+    z-index:1;
+}
+.input-row{
+    display:flex;
+    gap:16px;
+    width:100%;
+}
+.input-field{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+}
+label{
+    font-size:11px;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:1.5px;
+    color:#ffb7b2;
+    text-shadow:0 0 8px rgba(255,183,178,.4);
+}
+input{
+    width:100%;
+    padding:14px;
+    border:1px solid rgba(255,255,255,.15);
+    border-radius:8px;
+    font-size:14px;
+    background:rgba(255,255,255,.07);
+    color:#fff;
+    outline:none;
+    transition:.3s;
+}
+
+input:focus{
+    border-color:#ffb7b2;
+    background:rgba(255,255,255,.14);
+    box-shadow:0 0 15px rgba(255,183,178,.25);
+}
+    button{
+    background:linear-gradient(135deg,#ff9aa2,#ffb7b2);
+    color:#2b2038;
+    border:none;
+    padding:16px;
+    border-radius:8px;
+    font-size:13px;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:1.5px;
+    cursor:pointer;
+    transition:.3s;
+    margin-top:8px;
+    box-shadow:0 0 15px rgba(255,154,162,.4);
+}
+    button:hover{
+    transform:translateY(-1px);
+    box-shadow:0 0 25px rgba(255,154,162,.6);
+    filter:brightness(1.05);
+}
+    #resultCard{
+    background:rgba(25,20,32,.85);
+    backdrop-filter:blur(16px);
+    -webkit-backdrop-filter:blur(16px);
+    padding:32px;
+    border-radius:16px;
+    width:100%;
+    max-width:560px;
+    position:relative;
+    z-index:1;
+    display:none;
+    border:1px solid rgba(255,255,255,.1);
+    box-shadow:0 20px 40px rgba(0,0,0,.5);
+}
+
+    #resultCard.show{
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+    animation:slideUpGlow .4s cubic-bezier(.16,1,.3,1) forwards;
+}
+    @keyframes slideUpGlow{
+    from{
+    opacity:0;
+    transform:translateY(15px);
+    }
+    to{
+    opacity:1;
+    transform:translateY(0);
+}
+}
+.result-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-bottom:1px solid rgba(255,255,255,.1);
+    padding-bottom:12px;
+}
+.result-title{
+    color:#fff;
+    font-size:14px;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:1px;
+    opacity:.9;
+}
+.habit-badge{
+    font-size:11px;
+    font-weight:700;
+    text-transform:uppercase;
+    padding:4px 12px;
+    border-radius:20px;
+    letter-spacing:.5px;
+    box-shadow:0 0 10px var(--badge-glow);
+    border:1px solid var(--badge-glow);
+    color:var(--badge-glow);
+}
+.dashboard-grid{
+    display:flex;
+    gap:24px;
+    width:100%;
+}
+.metric-block{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    gap:4px;
+}
+.metric-label{
+    font-size:11px;
+    color:rgba(255,255,255,.5);
+    text-transform:uppercase;
+    font-weight:600;
+    letter-spacing:.5px;
+}
+
+.stats-hero{
+    display:flex;
+    align-items:baseline;
+    gap:6px;
+}
+
+.hero-display{
+    font-size:44px;
+    font-weight:800;
+    color:#fff;
+    line-height:1;
+}
+.hero-unit{
+    font-size:15px;
+    color:#ffb7b2;
+    font-weight:500;
+}
+.goal-box{
+    font-size:13px;
+    color:#b5e2fa;
+    padding:10px 14px;
+    background:rgba(181,226,250,.06);
+    border-radius:6px;
+    font-weight:500;
+    letter-spacing:.2px;
+}
+.lofi-message{
+    font-size:14px;
+    color:rgba(255,255,255,.8);
+    line-height:1.6;
+    padding:16px 18px;
+    background:rgba(255,255,255,.03);
+    border-left:4px solid #ff9aa2;
+    border-radius:4px;
+}
+
+</style>
+</head>
+<body>
+
+<div class="tracker-header">
+<h1>𐙚Study Habit Tracker𐙚</h1>
+</div>
+
+<form id="trackerForm">
+
+<div class="input-row">
+
+<div class="input-field">
+<label for="days">Days Studied</label>
+<input
+    type="number"
+    id="days"
+    min="1"
+    max="365"
+    placeholder="e.g., 5"
+    required>
+</div>
+
+<div class="input-field">
+<label for="duration">Minutes Per Day</label>
+<input
+    type="number"
+    id="duration"
+    min="1"
+    max="1440"
+    placeholder="e.g., 45"
+    required>
+</div>
+
+</div>
+
+<div class="input-field">
+    <label for="goal">Your Study Goal</label>
+    <input type="text" id="goal" placeholder="e.g., Web Development" required>
+</div>
+
+<button type="submit">Evaluate Habits</button>
+
+</form>
+
+<section id="resultCard"></section>
+<script>
+
+    const scriptURL ="https://script.google.com/macros/s/AKfycbyfjoJkDZdvm8veNjlLUopPrN3lC3QgkgP_xXQOMTP_tIsKazDjgzewUhQzobz7zLAS/exec";
+
+    document
+    .getElementById("trackerForm")
+    .addEventListener("submit",function(e){
+
+    e.preventDefault();
+
+    let daysInput=Number(document.getElementById("days").value);
+
+    let durationInput=Number(document.getElementById("duration").value);
+
+    let goalText=document.getElementById("goal").value.trim();
+
+    if(isNaN(daysInput)||isNaN(durationInput)||daysInput<=0||durationInput<=0||goalText===""){
+        alert("Please provide valid inputs.");
+    return;
+    }
+
+let sessionSchedule=[];
+
+for(
+    let dayCount=1;
+        dayCount<=daysInput;
+        dayCount++
+    ){
+    sessionSchedule.push({
+    dayNumber:dayCount,
+    dayMinutes:durationInput
+
+});
+
+}
+
+    let totalAccumulatedMinutes=0;
+    sessionSchedule.forEach(function(item){
+    totalAccumulatedMinutes+=item.dayMinutes;
+
+});
+
+    let habitStatus="";
+    let lofiMsg="";
+    let glowColor="";
+
+if(durationInput<=30){
+    habitStatus="Light";
+    glowColor="#ff9aa2";
+
+lofiMsg=`Steadily pacing yourself across ${daysInput} days. Small consistency layers carve out long-term focus fields. Relax your eyes.`;}
+
+else if(durationInput<60){
+
+    habitStatus="Good";
+
+    glowColor="#e2ece9";
+
+lofiMsg= `Excellent dedication! Logging ${durationInput} minutes across ${daysInput} active days demonstrates a balanced flow pattern. Keep it going.`;}
+
+else{
+    habitStatus="Great";
+    glowColor="#b5e2fa";
+
+lofiMsg=`Immense performance structure! Managing deep focus chunks over ${daysInput} straight study days is highly effective. Remember to stay hydrated.`;}
+
+    let resultCard=document.getElementById("resultCard");
+
+resultCard.style
+.setProperty(
+"--badge-glow",
+glowColor
+);
+
+resultCard.innerHTML=`
+
+<div class="result-header">
+
+<span class="result-title">
+
+Metrics Dashboard
+
+</span>
+
+<span class="habit-badge">
+
+${habitStatus} Habit
+
+</span>
+
+</div>
+
+<div class="dashboard-grid">
+
+<div class="metric-block">
+
+<span class="metric-label">
+
+Streak Status
+
+</span>
+
+<div class="stats-hero">
+
+<div class="hero-display">
+
+${daysInput}
+
+</div>
+
+<div class="hero-unit">
+
+days logged
+
+</div>
+
+</div>
+
+</div>
+
+<div class="metric-block">
+
+<span class="metric-label">
+
+Volume Processed
+
+</span>
+
+<div class="stats-hero">
+
+<div class="hero-display">${totalAccumulatedMinutes}</div>
+
+<div class="hero-unit">total mins</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="metric-block" style="gap:8px;">
+
+    <span class="metric-label">
+
+Active Focus Target
+
+</span>
+
+<div class="goal-box">
+
+🎯 ${goalText}
+
+</div>
+
+</div>
+
+<div
+class="lofi-message"
+style="border-left-color:${glowColor};">
+
+${lofiMsg}
+
+</div>
+
+`;
+
+resultCard.style.display="flex";
+
+requestAnimationFrame(function(){
+
+resultCard.classList.add("show");
+
+});
+
+    let data={
+
+    days:Number(daysInput),
+
+    duration:Number(durationInput),
+
+    goal:goalText,
+
+    totalMinutes:Number(totalAccumulatedMinutes)
+
+};
+
+    fetch(scriptURL,{
+
+    method:"POST",
+
+    mode:"no-cors",
+
+    headers:{
+
+    "Content-Type":"application/json"
+
+},
+
+    body:JSON.stringify(data)
+
+})
+
+    .then(()=>{
+
+    console.log("Saved");
+
+})
+
+    .catch(error=>{
+
+    console.log(error);
+
+});
+
+});
+
+</script>
+
+</body>
+</html>
